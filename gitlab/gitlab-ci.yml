@@ -39,7 +39,7 @@ build_app:
   stage: build
   only:
     - branches
-  image: gradle:jdk17
+  image: gradle:jdk25
   script: |
     sh ./gradlew --stacktrace --info deploy \
     "-Pconvertigo.load.mobileApplicationEndpoint=$C8O_SERVER" \
@@ -54,7 +54,7 @@ build_app_prod:
   stage: build_prod
   only:
     - tags
-  image: gradle:jdk17
+  image: gradle:jdk25
   script: |
     C8O_SERVER_PROD="${C8O_SERVER_PROD:-$C8O_SERVER}"
     C8O_USER_PROD="${C8O_USER_PROD:-$C8O_USER}"
